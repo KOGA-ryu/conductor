@@ -1,0 +1,121 @@
+{
+  "job_types": {
+    "enrich_hotspot_context": {
+      "allowed_next_actions": [
+        "inspect_review_target",
+        "stop_with_reason"
+      ],
+      "allowed_tools": [
+        "conductor",
+        "bluebench",
+        "langdb"
+      ],
+      "expected_artifacts": [
+        "context_packet",
+        "reference_packet"
+      ],
+      "required_inputs": [
+        "target"
+      ],
+      "stop_conditions": [
+        "no_relevant_symbol",
+        "no_langdb_match",
+        "target_not_relevant",
+        "compression_budget_exceeded"
+      ],
+      "success_conditions": [
+        "reference_notes_attached",
+        "context_packet_within_budget"
+      ]
+    },
+    "investigate_regression": {
+      "allowed_next_actions": [
+        "run_bluebench_compare",
+        "stop_with_reason"
+      ],
+      "allowed_tools": [
+        "conductor",
+        "bluebench"
+      ],
+      "expected_artifacts": [
+        "benchmark_recommendation",
+        "chain_artifact",
+        "runtime_result"
+      ],
+      "required_inputs": [
+        "chain_id",
+        "target"
+      ],
+      "stop_conditions": [
+        "chain_already_verified",
+        "missing_canonical_target",
+        "invalid_benchmark_recommendation",
+        "no_valid_compare_path",
+        "conflicting_chain_artifacts"
+      ],
+      "success_conditions": [
+        "chain_verified",
+        "runtime_result_attached",
+        "verdict_attached"
+      ]
+    },
+    "review_diff": {
+      "allowed_next_actions": [
+        "inspect_review_target",
+        "run_bluebench_compare",
+        "run_test_chain",
+        "stop_with_reason"
+      ],
+      "allowed_tools": [
+        "conductor",
+        "deltabench"
+      ],
+      "expected_artifacts": [
+        "diff_evidence",
+        "review_packet",
+        "benchmark_recommendation",
+        "test_recommendation"
+      ],
+      "required_inputs": [
+        "diff_id"
+      ],
+      "stop_conditions": [
+        "missing_base_head",
+        "malformed_diff_packet",
+        "missing_canonical_review_target"
+      ],
+      "success_conditions": [
+        "review_packet_exists"
+      ]
+    },
+    "validate_tests": {
+      "allowed_next_actions": [
+        "run_test_chain",
+        "stop_with_reason"
+      ],
+      "allowed_tools": [
+        "conductor",
+        "testbench"
+      ],
+      "expected_artifacts": [
+        "test_recommendation",
+        "test_chain",
+        "test_result_summary"
+      ],
+      "required_inputs": [
+        "chain_id"
+      ],
+      "stop_conditions": [
+        "chain_already_verified",
+        "missing_test_report",
+        "invalid_test_recommendation",
+        "missing_canonical_target"
+      ],
+      "success_conditions": [
+        "executed_tests_attached",
+        "test_result_summary_attached",
+        "chain_verified"
+      ]
+    }
+  }
+}

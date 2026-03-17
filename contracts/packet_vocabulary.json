@@ -1,0 +1,29 @@
+{
+  "actions": [
+    "inspect_review_target",
+    "run_bluebench_compare",
+    "run_test_chain",
+    "check_failure_history",
+    "stop_with_reason"
+  ],
+  "optional_headers": [
+    "chain_id"
+  ],
+  "required_headers": [
+    "schema_version",
+    "packet_type",
+    "tool"
+  ],
+  "statuses": [
+    "recommended",
+    "verified",
+    "blocked",
+    "stop"
+  ],
+  "target_schema": {
+    "required_keys": [
+      "type",
+      "path"
+    ]
+  }
+}

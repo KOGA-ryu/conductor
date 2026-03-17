@@ -1,0 +1,4 @@
+.venv/
+.workstate/
+__pycache__/
+*.pyc
